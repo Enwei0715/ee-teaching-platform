@@ -12,22 +12,14 @@ export function DataTable({ data, sortable = false }: DataTableProps) {
     const [sortColumn, setSortColumn] = useState<string | null>(null);
     const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
 
-    if (!data || data.length === 0) {
-        return (
-            <div className="my-8 p-4 bg-bg-secondary rounded-lg border border-border-primary">
-                <p className="text-text-secondary text-sm">No data to display</p>
-            </div>
-        );
-    }
+    const rows = Array.isArray(data) ? data : [];
+    const columns = rows.length > 0 && rows[0] && typeof rows[0] === 'object' ? Object.keys(rows[0]) : [];
 
-    // Get column headers from the first row
-    const columns = Object.keys(data[0]);
-
-    // Sort data if sortable
+    // Hooks must run before any early return (Rules of Hooks)
     const sortedData = useMemo(() => {
-        if (!sortColumn) return data;
+        if (!sortColumn) return rows;
 
-        return [...data].sort((a, b) => {
+        return [...rows].sort((a, b) => {
             const aVal = a[sortColumn];
             const bVal = b[sortColumn];
 
@@ -40,7 +32,15 @@ export function DataTable({ data, sortable = false }: DataTableProps) {
             if (aVal > bVal) return sortDirection === 'asc' ? 1 : -1;
             return 0;
         });
-    }, [data, sortColumn, sortDirection]);
+    }, [rows, sortColumn, sortDirection]);
+
+    if (columns.length === 0) {
+        return (
+            <div className="my-8 p-4 bg-bg-secondary rounded-lg border border-border-primary">
+                <p className="text-text-secondary text-sm">No data to display</p>
+            </div>
+        );
+    }
 
     const handleSort = (column: string) => {
         if (!sortable) return;
@@ -97,7 +97,7 @@ export function DataTable({ data, sortable = false }: DataTableProps) {
                                         key={column}
                                         className="px-6 py-4 text-sm text-text-secondary whitespace-pre-wrap"
                                     >
-                                        {row[column] ?? '—'}
+                                        {row[column] == null ? '—' : String(row[column])}
                                     </td>
                                 ))}
                             </tr>

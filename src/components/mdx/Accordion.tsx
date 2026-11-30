@@ -15,6 +15,8 @@ export function Accordion({ title, children, defaultOpen = false }: AccordionPro
     return (
         <div className="my-4 border border-border-primary rounded-lg overflow-hidden">
             <button
+                type="button"
+                aria-expanded={isOpen}
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-full flex items-center justify-between p-4 bg-bg-secondary hover:bg-bg-tertiary transition-colors text-left"
             >
