@@ -28,6 +28,8 @@ export function Exercise({ challenge, solution }: ExerciseProps) {
 
             {/* Solution Toggle */}
             <button
+                type="button"
+                aria-expanded={showSolution}
                 onClick={() => setShowSolution(!showSolution)}
                 className="w-full flex items-center justify-between p-4 text-left hover:bg-bg-tertiary/30 transition-colors"
             >

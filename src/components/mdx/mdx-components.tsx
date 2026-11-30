@@ -24,6 +24,8 @@ import { DataTable } from './DataTable';
 import { Mermaid } from './Mermaid';
 import { Columns, Column } from './Columns';
 import { ProgressBar } from './ProgressBar';
+import { Quiz } from './Quiz';
+import { Link, Spoiler, Tooltip, Video, Audio, CodePen, CodeSandbox, Chart } from './SpecComponents';
 
 // Register languages for syntax highlighting
 SyntaxHighlighter.registerLanguage('tsx', tsx);
@@ -109,4 +111,13 @@ export const mdxComponents = {
     Column,
     Mermaid,
     ProgressBar,
+    Quiz,
+    Link,
+    Spoiler,
+    Tooltip,
+    Video,
+    Audio,
+    CodePen,
+    CodeSandbox,
+    Chart,
 };

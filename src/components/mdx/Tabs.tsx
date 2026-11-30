@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { Children, isValidElement, useId, useState, ReactElement } from 'react';
 
 interface TabsProps {
-    children: React.ReactElement[];
+    children: React.ReactNode;
 }
 
 interface TabProps {
@@ -17,17 +17,28 @@ export function Tab({ children }: TabProps) {
 
 export function Tabs({ children }: TabsProps) {
     const [activeTab, setActiveTab] = useState(0);
+    const baseId = useId();
 
-    const tabs = Array.isArray(children) ? children : [children];
+    // MDX can pass whitespace strings or other nodes between <Tab>s; keep only real tabs
+    const tabs = Children.toArray(children).filter(
+        (c): c is ReactElement<TabProps> => isValidElement(c) && (c.props as TabProps).label !== undefined
+    );
+    if (tabs.length === 0) return <>{children}</>;
+    const current = Math.min(activeTab, tabs.length - 1);
 
     return (
         <div className="my-6 border border-border-primary rounded-lg overflow-hidden">
-            <div className="flex border-b border-border-primary bg-bg-secondary">
+            <div className="flex flex-wrap border-b border-border-primary bg-bg-secondary" role="tablist">
                 {tabs.map((tab, index) => (
                     <button
                         key={index}
+                        type="button"
+                        role="tab"
+                        id={`${baseId}-tab-${index}`}
+                        aria-selected={current === index}
+                        aria-controls={`${baseId}-panel`}
                         onClick={() => setActiveTab(index)}
-                        className={`px-4 py-2 font-medium transition-colors ${activeTab === index
+                        className={`px-4 py-2 font-medium transition-colors ${current === index
                                 ? 'bg-accent-primary text-white'
                                 : 'text-text-secondary hover:bg-bg-tertiary'
                             }`}
@@ -36,8 +47,8 @@ export function Tabs({ children }: TabsProps) {
                     </button>
                 ))}
             </div>
-            <div className="p-4">
-                {tabs[activeTab]}
+            <div className="p-4" role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${current}`}>
+                {tabs[current]}
             </div>
         </div>
     );

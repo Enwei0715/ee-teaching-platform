@@ -1,5 +1,8 @@
 'use client';
 
+import { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
+
 interface CodeBlockProps {
     className?: string;
     children?: React.ReactNode;
@@ -133,11 +136,31 @@ export default function CodeBlock({ className, children, language, code, codeBas
     // Highlight code
     const highlightedLines = highlightCode(content, lang);
 
+    const [copied, setCopied] = useState(false);
+    const handleCopy = async () => {
+        try {
+            await navigator.clipboard.writeText(content);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
+        } catch {
+            // Clipboard unavailable (e.g. insecure context); leave the code selectable instead
+        }
+    };
+
     return (
         <div className="relative group my-6">
-            {/* Language badge */}
-            <div className="absolute right-3 top-3 text-xs font-mono opacity-50 group-hover:opacity-100 transition-opacity z-10 px-2 py-1 bg-gray-800/80 rounded text-gray-400">
-                {lang}
+            {/* Language badge + copy */}
+            <div className="absolute right-3 top-3 z-10 flex items-center gap-2 opacity-60 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                <span className="text-xs font-mono px-2 py-1 bg-gray-800/80 rounded text-gray-400">{lang}</span>
+                <button
+                    type="button"
+                    onClick={handleCopy}
+                    aria-label={copied ? '已複製' : '複製程式碼'}
+                    title={copied ? '已複製' : '複製程式碼'}
+                    className="p-1.5 rounded bg-gray-800/80 text-gray-400 hover:text-white transition-colors"
+                >
+                    {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
+                </button>
             </div>
 
             {/* Code block */}

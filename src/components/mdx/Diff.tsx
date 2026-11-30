@@ -4,13 +4,13 @@ interface DiffProps {
     language?: string;
 }
 
-export function Diff({ before, after, language = 'javascript' }: DiffProps) {
-    const beforeLines = before.split('\n');
-    const afterLines = after.split('\n');
+export function Diff({ before = '', after = '' }: DiffProps) {
+    const beforeLines = String(before).split('\n');
+    const afterLines = String(after).split('\n');
 
     return (
         <div className="my-6 border border-border-primary rounded-lg overflow-hidden">
-            <div className="grid grid-cols-2 divide-x divide-border-primary">
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border-primary">
                 <div className="bg-red-900/20">
                     <div className="px-4 py-2 bg-red-900/30 border-b border-red-800/50 font-semibold text-sm text-red-200">
                         Before
